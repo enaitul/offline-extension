@@ -1,4 +1,4 @@
-// CodeLens Popup JS — v1.1 (auto-detect + selection + paste)
+// LogWatchAI Popup JS — v1.1 (auto-detect + selection + paste)
 
 const $ = id => document.getElementById(id);
 

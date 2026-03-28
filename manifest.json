@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "CodeLens \u2014 AI Error Detector",
+  "name": "LogWatchAI \u2014 Code Error Detector",
   "version": "1.0.0",
-  "description": "Detects errors and suggests fixes in any code block on any webpage, powered by Claude.",
+  "description": "Detects errors and suggests fixes in any code block on any webpage, powered by Groq AI.",
   "permissions": [
     "activeTab",
     "storage",

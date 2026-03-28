@@ -1,4 +1,4 @@
-// CodeLens Background Service Worker
+// LogWatchAI Background Service Worker
 // Powered by Groq (free tier) — llama-3.3-70b
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

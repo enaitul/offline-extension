@@ -3,30 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CodeLens</title>
+<title>LogWatchAI</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:        #0b0c12;
-    --bg2:       #12131e;
-    --bg3:       #1a1b2e;
-    --surface:   #1e2035;
-    --border:    rgba(255,255,255,0.07);
-    --border2:   rgba(255,255,255,0.12);
-    --purple:    #7c5cfc;
-    --purple2:   #9b7fff;
-    --text:      #e2e4f0;
-    --muted:     #7a7d9a;
-    --critical:  #ff5c7c;
-    --warning:   #ffb347;
-    --info:      #5cd8fa;
-    --success:   #4cffb4;
-    --critical-bg: rgba(255, 92, 124, 0.1);
-    --warning-bg:  rgba(255, 179, 71, 0.1);
-    --info-bg:     rgba(92, 216, 250, 0.1);
+    --bg:        #0a0d0f;
+    --bg2:       #0f1214;
+    --bg3:       #141a1c;
+    --surface:   #192020;
+    --border:    rgba(0,255,180,0.08);
+    --border2:   rgba(0,255,180,0.18);
+    --purple:    #00e8a0;
+    --purple2:   #00ffb2;
+    --text:      #e0ede8;
+    --muted:     #5a7a6e;
+    --critical:  #ff4f6a;
+    --warning:   #f5a623;
+    --info:      #00cfff;
+    --success:   #00e8a0;
+    --critical-bg: rgba(255, 79, 106, 0.1);
+    --warning-bg:  rgba(245, 166, 35, 0.1);
+    --info-bg:     rgba(0, 207, 255, 0.1);
   }
 
   html { width: 420px; min-height: 560px; background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; }
@@ -36,22 +36,24 @@
   .header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 18px 14px; border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, rgba(124,92,252,0.08) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(0,232,160,0.06) 0%, transparent 100%);
   }
   .logo { display: flex; align-items: center; gap: 8px; }
   .logo-icon {
-    width: 28px; height: 28px; background: var(--purple); border-radius: 7px;
-    display: flex; align-items: center; justify-content: center; font-size: 14px;
-    box-shadow: 0 0 16px rgba(124,92,252,0.5); flex-shrink: 0;
+    width: 28px; height: 28px; background: transparent;
+    border: 2px solid var(--purple2); border-radius: 5px;
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+    box-shadow: 0 0 12px rgba(0,255,178,0.35), inset 0 0 8px rgba(0,255,178,0.06);
+    flex-shrink: 0; color: var(--purple2);
   }
-  .logo-text { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-  .logo-text span { color: var(--purple2); }
+  .logo-text { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; font-family: 'Syne', sans-serif; }
+  .logo-text span { color: var(--purple2); text-shadow: 0 0 10px rgba(0,255,178,0.6); }
   .settings-btn {
     background: none; border: 1px solid var(--border2); border-radius: 6px;
     color: var(--muted); cursor: pointer; padding: 5px 8px; font-size: 13px;
     transition: all 0.15s; display: flex; align-items: center; gap: 4px; font-family: inherit;
   }
-  .settings-btn:hover { color: var(--text); border-color: var(--purple); background: rgba(124,92,252,0.1); }
+  .settings-btn:hover { color: var(--text); border-color: var(--purple); background: rgba(0,232,160,0.08); }
 
   /* ── Views ── */
   .view { display: none; }
@@ -69,7 +71,7 @@
     border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace;
     font-size: 12px; outline: none; transition: border-color 0.2s;
   }
-  .api-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,92,252,0.15); }
+  .api-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(0,232,160,0.12); }
   .api-input::placeholder { color: var(--muted); }
   .api-hint { font-size: 11px; color: var(--muted); line-height: 1.5; }
   .api-hint a { color: var(--purple2); text-decoration: none; }
@@ -88,7 +90,7 @@
   /* ── Source Tabs ── */
   .source-tabs {
     display: flex; border-bottom: 1px solid var(--border);
-    background: var(--bg2);
+    background: var(--bg);
   }
   .source-tab {
     flex: 1; padding: 9px 6px; background: none; border: none; border-bottom: 2px solid transparent;
@@ -97,7 +99,7 @@
     display: flex; align-items: center; justify-content: center; gap: 5px;
   }
   .source-tab:hover { color: var(--text); background: rgba(124,92,252,0.05); }
-  .source-tab.active { color: var(--purple2); border-bottom-color: var(--purple); background: rgba(124,92,252,0.07); }
+  .source-tab.active { color: var(--purple2); border-bottom-color: var(--purple); background: rgba(0,232,160,0.06); }
   .source-tab .tab-icon { font-size: 13px; }
 
   /* ── Tab Panels ── */
@@ -113,7 +115,7 @@
     color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 11px;
     padding: 6px 8px; outline: none; cursor: pointer; min-width: 0;
   }
-  .code-select:focus { border-color: var(--purple); }
+  .code-select:focus { border-color: var(--purple2); }
 
   /* ── Selected text panel ── */
   .panel-body { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -129,7 +131,7 @@
     font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
     display: flex; align-items: center; gap: 6px; justify-content: center;
   }
-  .capture-btn:hover { background: rgba(124,92,252,0.25); border-color: var(--purple); }
+  .capture-btn:hover { background: rgba(0,232,160,0.15); border-color: var(--purple); }
   .capture-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .selected-preview {
     background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
@@ -151,7 +153,7 @@
     color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 11px;
     padding: 10px 12px; outline: none; line-height: 1.65; transition: border-color 0.2s;
   }
-  .paste-area:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(124,92,252,0.12); }
+  .paste-area:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(0,232,160,0.10); }
   .paste-area::placeholder { color: var(--muted); }
   .paste-meta {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -176,7 +178,7 @@
     color: #fff; font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
     cursor: pointer; white-space: nowrap; transition: all 0.15s; flex-shrink: 0;
   }
-  .analyze-btn:hover { background: var(--purple2); box-shadow: 0 2px 12px rgba(124,92,252,0.45); }
+  .analyze-btn:hover { background: var(--purple2); box-shadow: 0 2px 12px rgba(0,232,160,0.35); }
   .analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
   /* ── Code Preview (auto-detect) ── */
@@ -267,7 +269,7 @@
   /* ── Footer ── */
   .footer { margin-top: auto; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: space-between; }
   .footer-model { display: flex; align-items: center; gap: 5px; }
-  .model-dot { width: 5px; height: 5px; background: var(--success); border-radius: 50%; box-shadow: 0 0 6px var(--success); animation: pulse 2s ease-in-out infinite; }
+  .model-dot { width: 5px; height: 5px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); animation: pulse 2s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -275,8 +277,8 @@
 <!-- Header (persistent) -->
 <div class="header">
   <div class="logo">
-    <div class="logo-icon">⬡</div>
-    <div class="logo-text">Code<span>Lens</span></div>
+    <div class="logo-icon">⬚</div>
+    <div class="logo-text">LogWatch<span>AI</span></div>
   </div>
   <button class="settings-btn" id="settings-toggle">⚙ Settings</button>
 </div>
@@ -318,7 +320,7 @@
       <select class="code-select" id="block-select">
         <option value="">Scanning page…</option>
       </select>
-      <button class="analyze-btn" id="analyze-btn-auto" disabled>Analyze ↗</button>
+      <button class="analyze-btn" id="analyze-btn-auto" disabled>Analyze →</button>
     </div>
     <div class="code-preview" id="code-preview" style="display:none">
       <div class="code-preview-header">
@@ -343,7 +345,7 @@
         </div>
         <pre id="selected-code"></pre>
       </div>
-      <button class="analyze-btn" id="analyze-btn-selection" disabled style="margin-top:2px">Analyze ↗</button>
+      <button class="analyze-btn" id="analyze-btn-selection" disabled style="margin-top:2px">Analyze →</button>
     </div>
   </div>
 
@@ -375,7 +377,7 @@
         <span class="paste-chars" id="paste-chars">0 chars</span>
         <button class="clear-paste-btn" id="clear-paste-btn">Clear</button>
       </div>
-      <button class="analyze-btn" id="analyze-btn-paste" disabled>Analyze ↗</button>
+      <button class="analyze-btn" id="analyze-btn-paste" disabled>Analyze →</button>
     </div>
   </div>
 
@@ -409,7 +411,7 @@
   </div>
 
   <div class="footer">
-    <span>CodeLens v1.2</span>
+    <span>LogWatchAI v1.2</span>
     <div class="footer-model">
       <div class="model-dot"></div>
       llama-3.3-70b
@@ -431,7 +433,7 @@
   <div class="settings-section">
     <h3>About</h3>
     <p style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;line-height:1.7">
-      CodeLens detects bugs, security issues, and logic errors in any code block on any webpage.
+      LogWatchAI detects bugs, security issues, and logic errors in any code block on any webpage.
       Supports auto-detection, text selection, and manual paste. Powered by Groq (llama-3.3-70b) — free tier.
     </p>
   </div>
