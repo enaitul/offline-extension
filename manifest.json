@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "LogWatchAI \u2014 Code Error Detector",
-  "version": "1.0.0",
-  "description": "Detects errors and suggests fixes in any code block on any webpage, powered by Groq AI.",
+  "version": "1.3.0",
+  "description": "Detects bugs and errors in any code block on any webpage, powered by Groq AI. Free to use.",
   "permissions": [
     "activeTab",
     "storage",

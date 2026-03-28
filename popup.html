@@ -78,9 +78,9 @@
   .btn-primary {
     width: 100%; padding: 12px; background: var(--purple); border: none; border-radius: 8px;
     color: #fff; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
-    cursor: pointer; letter-spacing: 0.02em; transition: all 0.18s; box-shadow: 0 4px 20px rgba(124,92,252,0.35);
+    cursor: pointer; letter-spacing: 0.02em; transition: all 0.18s; box-shadow: 0 4px 20px rgba(0,255,179,0.2);
   }
-  .btn-primary:hover { background: var(--purple2); box-shadow: 0 4px 28px rgba(124,92,252,0.55); transform: translateY(-1px); }
+  .btn-primary:hover { background: var(--purple2); box-shadow: 0 4px 28px rgba(0,255,179,0.35); transform: translateY(-1px); }
   .btn-primary:active { transform: none; }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
@@ -98,7 +98,7 @@
     letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.15s;
     display: flex; align-items: center; justify-content: center; gap: 5px;
   }
-  .source-tab:hover { color: var(--text); background: rgba(124,92,252,0.05); }
+  .source-tab:hover { color: var(--text); background: rgba(0,255,179,0.04); }
   .source-tab.active { color: var(--purple2); border-bottom-color: var(--purple); background: rgba(0,232,160,0.06); }
   .source-tab .tab-icon { font-size: 13px; }
 
@@ -126,7 +126,7 @@
   }
   .panel-hint strong { color: var(--purple2); }
   .capture-btn {
-    padding: 8px 14px; background: rgba(124,92,252,0.15); border: 1px solid rgba(124,92,252,0.35);
+    padding: 8px 14px; background: rgba(0,255,179,0.08); border: 1px solid rgba(0,255,179,0.25);
     border-radius: 6px; color: var(--purple2); font-family: 'Syne', sans-serif;
     font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
     display: flex; align-items: center; gap: 6px; justify-content: center;
@@ -207,8 +207,8 @@
   /* ── State: Loading ── */
   .loading-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px 20px; }
   .scanner { width: 56px; height: 56px; position: relative; }
-  .scanner-ring { width: 56px; height: 56px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--purple); border-right-color: rgba(124,92,252,0.3); animation: spin 0.9s linear infinite; }
-  .scanner-dot { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 12px var(--purple); animation: pulse 0.9s ease-in-out infinite; }
+  .scanner-ring { width: 56px; height: 56px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--purple2); border-right-color: rgba(0,255,179,0.2); animation: spin 0.9s linear infinite; }
+  .scanner-dot { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 12px var(--purple2); animation: pulse 0.9s ease-in-out infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)} 50%{opacity:0.5;transform:translate(-50%,-50%) scale(0.7)} }
   .loading-text { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-weight: 400; animation: fadetext 1.5s ease-in-out infinite; }
@@ -286,8 +286,8 @@
 <!-- VIEW: Setup -->
 <div class="view active" id="view-setup">
   <div class="setup-hero">
-    <h2>Connect Groq AI</h2>
-    <p>Paste your free Groq API key to start<br>detecting errors in any code block.</p>
+    <h2>Connect LogWatchAI</h2>
+    <p>Paste your free Groq API key to start<br>analyzing code with LogWatchAI.</p>
   </div>
   <div class="input-group">
     <div class="input-label">Groq API Key</div>
@@ -386,7 +386,7 @@
     <div class="empty-state" id="state-empty">
       <div class="empty-icon">🔍</div>
       <h3>Ready to analyze</h3>
-      <p>Pick a source tab above, select your code, then click Analyze.</p>
+      <p>Pick a source tab above, select your code, then click Analyze.<br><br>Works offline with built-in rules. Uses Groq AI when online.</p>
     </div>
     <div class="loading-state" id="state-loading" style="display:none">
       <div class="scanner">

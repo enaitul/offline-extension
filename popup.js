@@ -303,7 +303,7 @@ async function runAnalysis(code, language) {
 
     const issues = result.issues || [];
     if (issues.length === 0) { showState("clean"); return; }
-    renderResults(issues);
+    renderResults(issues, result.source);
     showState("results");
   } catch (err) {
     clearInterval(msgInterval);
@@ -341,7 +341,16 @@ $("analyze-btn-paste").addEventListener("click", async () => {
 });
 
 // ── Render results ───────────────────────────────────────────────────────────
-function renderResults(issues) {
+function renderResults(issues, source) {
+  // Show AI vs offline badge in footer
+  const modelEl = document.querySelector(".footer-model");
+  if (modelEl) {
+    if (source === "offline") {
+      modelEl.innerHTML = `<div class="model-dot" style="background:var(--warning);box-shadow:0 0 6px var(--warning)"></div> offline rules`;
+    } else {
+      modelEl.innerHTML = `<div class="model-dot"></div> llama-3.3-70b`;
+    }
+  }
   const counts = { critical: 0, warning: 0, info: 0 };
   issues.forEach(i => { if (counts[i.severity] !== undefined) counts[i.severity]++; });
 
